@@ -2,7 +2,8 @@
 
 Proyecto de análisis de datos reproducible en **Python** que investiga qué variables laborales, salariales, demográficas y de satisfacción se relacionan de forma más marcada con la decisión de un trabajador de abandonar la empresa (`Attrition`).
 
-- **Sitio publicado (GitHub Pages)**: *En despliegue — se actualizará con la URL pública verificada al finalizar la Etapa 5.*
+- **Sitio publicado (GitHub Pages)**: https://francodc18.github.io/analisis-rotacion-empleados/
+- **Repositorio**: https://github.com/Francodc18/analisis-rotacion-empleados
 - **Público objetivo**: Evaluación académica / portafolio técnico y lectura ejecutiva para equipos de Recursos Humanos.
 
 ---
