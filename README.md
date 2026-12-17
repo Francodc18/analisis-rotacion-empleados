@@ -13,7 +13,7 @@ Proyecto de análisis de datos reproducible en **Python** que investiga qué var
 
 ## Fuente de datos
 - **Archivo**: `data/raw/WA_Fn-UseC_-HR-Employee-Attrition.csv`
-- **Origen**: *IBM HR Analytics Employee Attrition & Performance* (dataset sintético/educativo sin datos personales reales, `1,470` registros × `35` columnas).
+- **Origen**: [IBM HR Analytics Employee Attrition & Performance (Kaggle)](https://www.kaggle.com/datasets/pavansubhasht/ibm-hr-analytics-attrition-dataset) (dataset sintético/educativo sin datos personales reales, `1,470` registros × `35` columnas).
 - **Limitaciones**: Corte transversal sin fechas (permite analizar asociaciones estadísticas, no causalidad ni tendencias temporales).
 
 ---

@@ -682,8 +682,9 @@ def main() -> None:
       </p>
       <div class="meta-bar">
         <span><strong>Muestra:</strong> n = {fmt_int(n_total)} registros ({fmt_int(n_yes)} salidas · {tasa_global:.2f}%)</span>
+        <span><strong>Fuente:</strong> <a href="https://www.kaggle.com/datasets/pavansubhasht/ibm-hr-analytics-attrition-dataset" target="_blank" rel="noopener noreferrer">IBM HR Analytics (Kaggle)</a></span>
         <span><strong>Herramientas:</strong> <code>pandas</code>, <code>scipy</code>, <code>matplotlib</code>, <code>seaborn</code></span>
-        <span><strong>Código fuente:</strong> <a href="https://github.com/Francodc18/analisis-rotacion-empleados">GitHub</a></span>
+        <span><strong>Código fuente:</strong> <a href="https://github.com/Francodc18/analisis-rotacion-empleados" target="_blank" rel="noopener noreferrer">GitHub</a></span>
       </div>
     </div>
   </header>

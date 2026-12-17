@@ -2,8 +2,8 @@
 
 ## 1. Fuente y acceso
 - **Archivo original**: `WA_Fn-UseC_-HR-Employee-Attrition.csv`
-- **Origen**: Dataset *IBM HR Analytics Employee Attrition & Performance* (conjunto de datos ficticio/educativo creado por científicos de datos de IBM, ampliamente distribuido en Kaggle).
-- **URL de origen de la copia descargada**: *Pendiente confirmar si se descargó de Kaggle u otro repositorio docente.*
+- **Origen**: Dataset *IBM HR Analytics Employee Attrition & Performance* (conjunto de datos ficticio/educativo creado por científicos de datos de IBM).
+- **URL de descarga (Kaggle)**: https://www.kaggle.com/datasets/pavansubhasht/ibm-hr-analytics-attrition-dataset
 - **Fecha de verificación local**: 2026-12-17.
 - **Licencia y privacidad**: Dataset sintético sin nombres, correos ni identificadores personales reales (usa `EmployeeNumber`). Apto para repositorio público citando la fuente y aclarando su carácter ficticio/educativo.
 
