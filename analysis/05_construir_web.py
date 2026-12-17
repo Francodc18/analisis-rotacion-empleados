@@ -55,29 +55,29 @@ def main() -> None:
     med_ingreso = int(resumen["mediana_ingreso_mensual"])
     med_antig = int(resumen["mediana_anos_empresa"])
 
-    # Valores clave verificados para tarjetas / narrativa
+    # Valores clave verificados para franja de indicadores y narrativa
     ot_yes = cat_df[(cat_df["variable"] == "OverTime") & (cat_df["categoria"] == "Yes")].iloc[0]
     ot_no = cat_df[(cat_df["variable"] == "OverTime") & (cat_df["categoria"] == "No")].iloc[0]
     role_top = cat_df[cat_df["variable"] == "JobRole"].sort_values("tasa_rotacion_pct", ascending=False).iloc[0]
     role_low = cat_df[cat_df["variable"] == "JobRole"].sort_values("tasa_rotacion_pct", ascending=True).iloc[0]
     inc_row = num_df[num_df["variable"] == "MonthlyIncome"].iloc[0]
 
-    # Filas HTML: Chi-cuadrado (top 10)
+    # Filas HTML: Chi-cuadrado (top 12)
     chi_rows_html = []
     for _, r in chi_df.head(12).iterrows():
         sig_badge = (
-            '<span class="badge badge-sig">Sí (p &lt; 0.05)</span>'
+            '<span class="status status-sig">Significativa</span>'
             if bool(r["significativa_005"])
-            else '<span class="badge badge-nosig">No</span>'
+            else '<span class="status status-nosig">No sig.</span>'
         )
         chi_rows_html.append(
             f"<tr>"
-            f"<th scope=\"row\">{escape(str(r['variable']))}</th>"
-            f"<td class=\"num\">{int(r['categorias'])}</td>"
-            f"<td class=\"num\">{float(r['chi2']):.2f}</td>"
-            f"<td class=\"num\">{int(r['grados_libertad'])}</td>"
-            f"<td class=\"num\">{fmt_p(float(r['p_valor']))}</td>"
-            f"<td class=\"num\">{float(r['cramers_v']):.3f}</td>"
+            f'<th scope="row">{escape(str(r["variable"]))}</th>'
+            f'<td class="num">{int(r["categorias"])}</td>'
+            f'<td class="num">{float(r["chi2"]):.2f}</td>'
+            f'<td class="num">{int(r["grados_libertad"])}</td>'
+            f'<td class="num">{fmt_p(float(r["p_valor"]))}</td>'
+            f'<td class="num">{float(r["cramers_v"]):.3f}</td>'
             f"<td>{sig_badge}</td>"
             f"</tr>"
         )
@@ -86,18 +86,18 @@ def main() -> None:
     num_rows_html = []
     for _, r in num_df.head(12).iterrows():
         sig_badge = (
-            '<span class="badge badge-sig">Sí (p &lt; 0.05)</span>'
+            '<span class="status status-sig">Significativa</span>'
             if bool(r["significativa_005"])
-            else '<span class="badge badge-nosig">No</span>'
+            else '<span class="status status-nosig">No sig.</span>'
         )
         num_rows_html.append(
             f"<tr>"
-            f"<th scope=\"row\">{escape(str(r['variable']))}</th>"
-            f"<td class=\"num\">{float(r['mediana_si']):,.1f}</td>"
-            f"<td class=\"num\">{float(r['mediana_no']):,.1f}</td>"
-            f"<td class=\"num\">{float(r['dif_medianas_si_menos_no']):+,.1f}</td>"
-            f"<td class=\"num\">{fmt_p(float(r['p_valor_mw']))}</td>"
-            f"<td class=\"num\">{float(r['spearman_r']):+.3f}</td>"
+            f'<th scope="row">{escape(str(r["variable"]))}</th>'
+            f'<td class="num">{float(r["mediana_si"]):,.1f}</td>'
+            f'<td class="num">{float(r["mediana_no"]):,.1f}</td>'
+            f'<td class="num">{float(r["dif_medianas_si_menos_no"]):+,.1f}</td>'
+            f'<td class="num">{fmt_p(float(r["p_valor_mw"]))}</td>'
+            f'<td class="num">{float(r["spearman_r"]):+.3f}</td>'
             f"<td>{sig_badge}</td>"
             f"</tr>"
         )
@@ -107,236 +107,403 @@ def main() -> None:
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Análisis de Rotación de Empleados | Ciencia de Datos en Python</title>
+  <title>Factores asociados a la rotación de empleados | Reporte de Ciencia de Datos</title>
   <meta name="description" content="Análisis estadístico reproducible de los factores asociados a la rotación de empleados (IBM HR Analytics, n = 1,470).">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&family=Source+Sans+3:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     :root {{
-      --bg: #f8fafc;
+      --paper: #faf9f6;
       --surface: #ffffff;
-      --ink: #0f172a;
-      --muted: #475569;
-      --border: #e2e8f0;
-      --primary: #1e40af;
-      --primary-soft: #eff6ff;
-      --accent: #d64550;
-      --accent-soft: #fef2f2;
-      --ok: #0f766e;
-      --ok-soft: #f0fdfa;
-      --radius: 12px;
-      --shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --surface-tint: #f3f1ec;
+      --ink: #14191f;
+      --ink-soft: #3f4a56;
+      --muted: #5a6573;
+      --rule: #e2dfd8;
+      --rule-strong: #c9c4ba;
+      --petrol: #1d4e6b;
+      --petrol-soft: #edf4f8;
+      --crimson: #c43b45;
+      --crimson-soft: #fdf2f2;
+      --teal: #115e59;
+      --teal-soft: #ecfdf5;
+      --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+      --font-sans: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
     }}
 
     * {{ box-sizing: border-box; }}
 
-    html {{ scroll-behavior: smooth; }}
+    html {{
+      scroll-behavior: smooth;
+      scrollbar-color: var(--rule-strong) var(--paper);
+    }}
+
+    ::selection {{
+      background: #d5e6f0;
+      color: var(--ink);
+    }}
 
     body {{
       margin: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.65;
       color: var(--ink);
-      background: var(--bg);
-      line-height: 1.6;
+      background: var(--paper);
+      -webkit-font-smoothing: antialiased;
     }}
 
     .skip-link {{
       position: absolute;
       left: -9999px;
       top: 0;
-      background: var(--primary);
-      color: #fff;
-      padding: 0.6rem 1rem;
+      background: var(--petrol);
+      color: #ffffff;
+      padding: 0.65rem 1.1rem;
+      font-weight: 600;
       z-index: 100;
     }}
-    .skip-link:focus {{ left: 0.75rem; top: 0.75rem; border-radius: 6px; }}
-
-    header {{
-      background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%);
-      color: #f8fafc;
-      padding: 3rem 1.25rem 2.5rem;
+    .skip-link:focus {{
+      left: 1rem;
+      top: 1rem;
+      border-radius: 4px;
+    }}
+    .skip-link:hover {{
+      color: #ffffff;
+      background: #14394f;
     }}
 
-    .container {{
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 0 1.25rem;
+    a {{
+      color: var(--petrol);
+      text-underline-offset: 0.2em;
+      text-decoration-thickness: 1px;
+    }}
+    a:hover {{ color: var(--crimson); }}
+    a:focus-visible {{
+      outline: 2px solid var(--petrol);
+      outline-offset: 2px;
+      border-radius: 2px;
     }}
 
-    .eyebrow {{
-      display: inline-block;
-      font-size: 0.8rem;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      background: rgba(255, 255, 255, 0.14);
-      padding: 0.25rem 0.65rem;
-      border-radius: 999px;
-      margin-bottom: 0.75rem;
-    }}
-
-    header h1 {{
-      margin: 0 0 0.75rem;
-      font-size: clamp(1.75rem, 3.2vw, 2.5rem);
-      line-height: 1.2;
-    }}
-
-    header p.lead {{
-      margin: 0;
-      max-width: 780px;
-      color: #cbd5e1;
-      font-size: 1.05rem;
-    }}
-
-    nav.toc {{
+    /* Editorial Masthead */
+    header.masthead {{
+      border-top: 4px solid var(--petrol);
+      border-bottom: 1px solid var(--rule);
       background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 0;
-      z-index: 20;
+      padding: 3.25rem 1.5rem 2.5rem;
     }}
 
-    nav.toc ul {{
-      list-style: none;
-      margin: 0;
-      padding: 0.65rem 0;
+    .masthead-inner {{
+      max-width: 1160px;
+      margin: 0 auto;
+    }}
+
+    header.masthead h1 {{
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 4vw, 3.15rem);
+      font-weight: 600;
+      line-height: 1.14;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin: 0 0 1rem;
+      max-width: 24ch;
+      text-wrap: balance;
+    }}
+
+    .lead {{
+      font-size: 1.08rem;
+      line-height: 1.6;
+      color: var(--ink-soft);
+      max-width: 66ch;
+      margin: 0 0 1.5rem;
+    }}
+
+    .meta-bar {{
       display: flex;
       flex-wrap: wrap;
-      gap: 0.5rem 1.25rem;
-    }}
-
-    nav.toc a {{
-      color: var(--muted);
-      text-decoration: none;
-      font-size: 0.92rem;
-      font-weight: 600;
-    }}
-    nav.toc a:hover, nav.toc a:focus-visible {{
-      color: var(--primary);
-      text-decoration: underline;
-    }}
-
-    main {{ padding: 2rem 0 4rem; }}
-
-    section {{
-      margin-bottom: 2.75rem;
-      scroll-margin-top: 4rem;
-    }}
-
-    h2 {{
-      font-size: 1.45rem;
-      margin: 0 0 0.75rem;
-      color: var(--ink);
-      border-bottom: 2px solid var(--border);
-      padding-bottom: 0.4rem;
-    }}
-
-    h3 {{
-      font-size: 1.12rem;
-      margin: 1.25rem 0 0.5rem;
-      color: #1e293b;
-    }}
-
-    .kpi-grid {{
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 1rem;
-      margin: 1.25rem 0 0.5rem;
-    }}
-
-    .kpi-card {{
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.1rem 1.2rem;
-      box-shadow: var(--shadow);
-    }}
-
-    .kpi-card.highlight {{
-      border-top: 4px solid var(--accent);
-    }}
-
-    .kpi-label {{
-      font-size: 0.82rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--muted);
-    }}
-
-    .kpi-value {{
-      font-size: 1.85rem;
-      font-weight: 800;
-      margin: 0.25rem 0;
-      color: var(--ink);
-      font-variant-numeric: tabular-nums;
-    }}
-
-    .kpi-card.highlight .kpi-value {{ color: var(--accent); }}
-
-    .kpi-sub {{
+      gap: 0.65rem 1.75rem;
+      padding-top: 1.1rem;
+      border-top: 1px solid var(--rule);
       font-size: 0.86rem;
       color: var(--muted);
     }}
 
-    .card {{
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.35rem 1.5rem;
-      box-shadow: var(--shadow);
-      margin-bottom: 1.25rem;
+    .meta-bar strong {{
+      color: var(--ink);
+      font-weight: 600;
     }}
 
-    .takeaways {{
+    .meta-bar code {{
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      background: var(--surface-tint);
+      padding: 0.1rem 0.35rem;
+      border-radius: 3px;
+      color: var(--ink);
+    }}
+
+    /* Layout: Sticky Sidebar Rail + Calm Reading Column */
+    .page-shell {{
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 5rem;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1rem;
+      grid-template-columns: 220px minmax(0, 1fr);
+      gap: 3.25rem;
+      align-items: start;
     }}
 
-    .takeaway {{
+    nav.rail {{
+      position: sticky;
+      top: 2rem;
+      padding-right: 1rem;
+      border-right: 1px solid var(--rule);
+    }}
+
+    .rail-title {{
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 0.85rem;
+    }}
+
+    nav.rail ul {{
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }}
+
+    nav.rail a {{
+      display: block;
+      padding: 0.25rem 0;
+      font-size: 0.9rem;
+      color: var(--ink-soft);
+      text-decoration: none;
+      transition: color 140ms ease-out;
+    }}
+
+    nav.rail a:hover,
+    nav.rail a:focus-visible {{
+      color: var(--petrol);
+      text-decoration: underline;
+    }}
+
+    .rail-repo {{
+      margin-top: 1.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--rule);
+      font-size: 0.84rem;
+      color: var(--muted);
+    }}
+
+    main {{
+      min-width: 0;
+    }}
+
+    section {{
+      margin-bottom: 4rem;
+      scroll-margin-top: 2rem;
+    }}
+
+    section:last-child {{
+      margin-bottom: 0;
+    }}
+
+    h2 {{
+      font-family: var(--font-serif);
+      font-size: clamp(1.45rem, 2.2vw, 1.85rem);
+      font-weight: 600;
+      line-height: 1.25;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+      margin: 0 0 1rem;
+      padding-bottom: 0.55rem;
+      border-bottom: 1px solid var(--rule-strong);
+      text-wrap: balance;
+    }}
+
+    h3 {{
+      font-family: var(--font-serif);
+      font-size: 1.32rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin: 2.25rem 0 0.75rem;
+    }}
+
+    p {{
+      margin: 0 0 1.05rem;
+      max-width: 68ch;
+      color: var(--ink-soft);
+    }}
+
+    code {{
+      font-family: var(--font-mono);
+      font-size: 0.86em;
+      background: var(--surface-tint);
+      padding: 0.1rem 0.35rem;
+      border-radius: 3px;
+      color: var(--ink);
+    }}
+
+    /* Editorial Stat Strip (no rounded accent borders, hairline divided) */
+    .stat-strip {{
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border-top: 2px solid var(--ink);
+      border-bottom: 1px solid var(--rule-strong);
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--primary);
-      border-radius: 8px;
-      padding: 1rem 1.15rem;
-      box-shadow: var(--shadow);
+      margin: 1.5rem 0 2.25rem;
     }}
 
-    .takeaway.alert {{ border-left-color: var(--accent); }}
+    .stat-item {{
+      padding: 1.2rem 1.25rem;
+      border-right: 1px solid var(--rule);
+    }}
+    .stat-item:last-child {{ border-right: none; }}
 
-    .takeaway strong {{ display: block; margin-bottom: 0.35rem; }}
+    .stat-item.is-primary {{
+      background: var(--crimson-soft);
+    }}
 
-    figure {{
+    .stat-label {{
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 0.35rem;
+    }}
+
+    .stat-value {{
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 0.35rem;
+    }}
+
+    .stat-item.is-primary .stat-value {{
+      color: var(--crimson);
+    }}
+
+    .stat-note {{
+      font-size: 0.84rem;
+      line-height: 1.4;
+      color: var(--ink-soft);
+    }}
+
+    /* Editorial Findings Grid (flat hairline rules, no side-tab bars) */
+    .findings-grid {{
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5rem 2.25rem;
+      margin-top: 1.25rem;
+    }}
+
+    .finding {{
+      padding-top: 1rem;
+      border-top: 1px solid var(--rule-strong);
+    }}
+
+    .finding-tag {{
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--petrol);
+      margin-bottom: 0.35rem;
+    }}
+
+    .finding.is-alert .finding-tag {{
+      color: var(--crimson);
+    }}
+
+    .finding h4 {{
+      margin: 0 0 0.4rem;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--ink);
+    }}
+
+    .finding p {{
+      margin: 0;
+      font-size: 0.94rem;
+      line-height: 1.55;
+      color: var(--ink-soft);
+    }}
+
+    /* Clean Audit List */
+    .audit-list {{
+      list-style: none;
       margin: 1rem 0 0;
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 0.75rem;
+      padding: 0;
+      border-top: 1px solid var(--rule);
+      max-width: 68ch;
+    }}
+
+    .audit-list li {{
+      padding: 0.8rem 0;
+      border-bottom: 1px solid var(--rule);
+      color: var(--ink-soft);
+      font-size: 0.96rem;
+    }}
+
+    .audit-list strong {{
+      color: var(--ink);
+    }}
+
+    /* Figures */
+    figure {{
+      margin: 1.5rem 0 2rem;
+      padding: 1.1rem;
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 6px;
     }}
 
     figure img {{
       display: block;
       width: 100%;
       height: auto;
-      border-radius: 6px;
     }}
 
     figcaption {{
+      margin-top: 0.85rem;
+      padding-top: 0.7rem;
+      border-top: 1px solid var(--rule);
       font-size: 0.88rem;
+      line-height: 1.5;
       color: var(--muted);
-      margin-top: 0.65rem;
-      padding-top: 0.5rem;
-      border-top: 1px solid #f1f5f9;
+      max-width: 78ch;
     }}
 
+    figcaption strong {{
+      color: var(--ink);
+    }}
+
+    /* Accessible Responsive Tables with Proper Inset Padding */
     .table-region {{
       overflow: auto;
       max-inline-size: 100%;
-      border: 1px solid var(--border);
-      border-radius: 10px;
+      margin: 1.5rem 0 2rem;
+      padding: 1rem 1.15rem;
       background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 6px;
     }}
+
     .table-region:focus {{
-      outline: 2px solid var(--primary);
+      outline: 2px solid var(--petrol);
       outline-offset: 2px;
     }}
 
@@ -350,16 +517,16 @@ def main() -> None:
 
     caption {{
       text-align: left;
-      font-weight: 700;
-      padding: 0.85rem 1rem;
-      background: #f8fafc;
-      border-bottom: 1px solid var(--border);
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      font-weight: 600;
       color: var(--ink);
+      padding: 0 0 0.85rem;
     }}
 
     th, td {{
-      padding: 0.65rem 0.9rem;
-      border-bottom: 1px solid var(--border);
+      padding: 0.65rem 0.85rem;
+      border-bottom: 1px solid var(--rule);
       text-align: left;
     }}
 
@@ -370,9 +537,14 @@ def main() -> None:
     }}
 
     thead th {{
-      background: #f1f5f9;
+      background: var(--surface-tint);
+      border-top: 1px solid var(--rule-strong);
+      border-bottom: 1px solid var(--rule-strong);
+      font-size: 0.8rem;
       font-weight: 700;
-      color: #1e293b;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: var(--ink);
       white-space: nowrap;
     }}
 
@@ -380,62 +552,145 @@ def main() -> None:
       position: sticky;
       inset-inline-start: 0;
       background: var(--surface);
+      font-weight: 600;
+      color: var(--ink);
       z-index: 1;
     }}
 
-    tbody tr:hover, tbody tr:hover th {{ background: #f8fafc; }}
+    tbody tr:hover td,
+    tbody tr:hover th {{
+      background: var(--paper);
+    }}
 
     td.num, th.num {{
       text-align: right;
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
       font-variant-numeric: tabular-nums;
     }}
 
-    .badge {{
+    .status {{
       display: inline-block;
-      padding: 0.15rem 0.5rem;
-      border-radius: 999px;
-      font-size: 0.78rem;
+      padding: 0.16rem 0.55rem;
+      border-radius: 3px;
+      font-size: 0.76rem;
       font-weight: 600;
       white-space: nowrap;
     }}
-    .badge-sig {{ background: var(--ok-soft); color: var(--ok); border: 1px solid #99f6e4; }}
-    .badge-nosig {{ background: #f1f5f9; color: var(--muted); }}
 
-    .note-box {{
-      background: var(--primary-soft);
-      border: 1px solid #bfdbfe;
-      border-radius: 10px;
-      padding: 1rem 1.2rem;
+    .status-sig {{
+      background: var(--teal-soft);
+      color: var(--teal);
+      border: 1px solid #a7f3d0;
+    }}
+
+    .status-nosig {{
+      background: var(--surface-tint);
+      color: var(--muted);
+      border: 1px solid var(--rule);
+    }}
+
+    /* Methodology Callout */
+    .method-note {{
+      margin-top: 1.75rem;
+      padding: 1.2rem 1.4rem;
+      background: var(--petrol-soft);
+      border: 1px solid #c5dbe8;
+      border-radius: 6px;
+      max-width: 68ch;
       font-size: 0.94rem;
-      color: #1e3a8a;
+      line-height: 1.6;
+      color: #163a50;
+    }}
+
+    .method-note strong {{
+      color: #0e2838;
     }}
 
     footer {{
-      border-top: 1px solid var(--border);
+      border-top: 1px solid var(--rule);
       background: var(--surface);
-      padding: 1.75rem 0;
+      padding: 2rem 1.5rem;
+      font-size: 0.88rem;
       color: var(--muted);
-      font-size: 0.9rem;
+    }}
+
+    .footer-inner {{
+      max-width: 1160px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem 2rem;
+    }}
+
+    @media (max-width: 960px) {{
+      .page-shell {{
+        grid-template-columns: 1fr;
+        gap: 2rem;
+        padding-top: 1.5rem;
+      }}
+
+      nav.rail {{
+        position: static;
+        border-right: none;
+        border-bottom: 1px solid var(--rule);
+        padding: 0 0 1rem;
+      }}
+
+      nav.rail ul {{
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 0.35rem 1.1rem;
+      }}
+
+      .rail-repo {{ display: none; }}
+
+      .stat-strip {{
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }}
+
+      .stat-item:nth-child(2) {{ border-right: none; }}
+      .stat-item:nth-child(1),
+      .stat-item:nth-child(2) {{ border-bottom: 1px solid var(--rule); }}
+    }}
+
+    @media (max-width: 620px) {{
+      .stat-strip,
+      .findings-grid {{
+        grid-template-columns: 1fr;
+      }}
+
+      .stat-item {{
+        border-right: none;
+        border-bottom: 1px solid var(--rule);
+      }}
+      .stat-item:last-child {{ border-bottom: none; }}
     }}
   </style>
 </head>
 <body>
   <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
 
-  <header>
-    <div class="container">
-      <span class="eyebrow">Evaluación Integral · Ciencia de Datos en Python</span>
+  <header class="masthead">
+    <div class="masthead-inner">
       <h1>Factores asociados a la rotación de empleados</h1>
       <p class="lead">
-        Análisis estadístico reproducible sobre el dataset <em>IBM HR Analytics Employee Attrition</em>
-        (<strong>n = {fmt_int(n_total)}</strong>) para identificar qué variables laborales, salariales,
-        demográficas y de clima se relacionan con la salida voluntaria o involuntaria de trabajadores.
+        Estudio estadístico reproducible en Python sobre el dataset <em>IBM HR Analytics Employee Attrition</em>
+        para identificar qué variables laborales, salariales, de trayectoria y de clima se relacionan
+        con la decisión de un trabajador de abandonar la empresa.
       </p>
+      <div class="meta-bar">
+        <span><strong>Muestra:</strong> n = {fmt_int(n_total)} registros ({fmt_int(n_yes)} salidas · {tasa_global:.2f}%)</span>
+        <span><strong>Herramientas:</strong> <code>pandas</code>, <code>scipy</code>, <code>matplotlib</code>, <code>seaborn</code></span>
+        <span><strong>Código fuente:</strong> <a href="https://github.com/Francodc18/analisis-rotacion-empleados">GitHub</a></span>
+      </div>
     </div>
   </header>
 
-  <nav class="toc" aria-label="Navegación de secciones">
-    <div class="container">
+  <div class="page-shell">
+    <nav class="rail" aria-label="Contenido del reporte">
+      <p class="rail-title">Contenido</p>
       <ul>
         <li><a href="#resumen">Resumen ejecutivo</a></li>
         <li><a href="#calidad">Datos y limpieza</a></li>
@@ -444,202 +699,224 @@ def main() -> None:
         <li><a href="#p3">P3 · Compensación y trayectoria</a></li>
         <li><a href="#p4">P4 · Satisfacción y clima</a></li>
         <li><a href="#pruebas">Pruebas estadísticas</a></li>
-        <li><a href="#recomendaciones">Implicaciones y límites</a></li>
+        <li><a href="#implicaciones">Implicaciones y límites</a></li>
       </ul>
-    </div>
-  </nav>
-
-  <main id="contenido" class="container">
-    <section id="resumen">
-      <h2>Resumen ejecutivo</h2>
-      <div class="kpi-grid">
-        <div class="kpi-card highlight">
-          <div class="kpi-label">Tasa global de rotación</div>
-          <div class="kpi-value">{tasa_global:.2f}%</div>
-          <div class="kpi-sub">{fmt_int(n_yes)} salidas de {fmt_int(n_total)} empleados</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">Horas extra (OverTime = Yes)</div>
-          <div class="kpi-value">{float(ot_yes['tasa_rotacion_pct']):.2f}%</div>
-          <div class="kpi-sub">vs. {float(ot_no['tasa_rotacion_pct']):.2f}% sin horas extra (casi 3×)</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">Puesto con mayor rotación</div>
-          <div class="kpi-value">{float(role_top['tasa_rotacion_pct']):.2f}%</div>
-          <div class="kpi-sub">{escape(str(role_top['categoria']))} ({int(role_top['salidas'])}/{int(role_top['n'])})</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">Brecha mediana salarial</div>
-          <div class="kpi-value">{float(inc_row['dif_medianas_si_menos_no']):+,.0f}</div>
-          <div class="kpi-sub">{float(inc_row['mediana_si']):,.0f} (Sí) vs. {float(inc_row['mediana_no']):,.0f} (No)</div>
-        </div>
+      <div class="rail-repo">
+        Todas las cifras y gráficos se generan desde <code>outputs/</code>.
       </div>
+    </nav>
 
-      <h3>Hallazgos clave para Recursos Humanos y evaluación técnica</h3>
-      <div class="takeaways">
-        <div class="takeaway alert">
-          <strong>1. Sobrecarga laboral (OverTime y viajes)</strong>
-          Realizar horas extra es la variable categórica con mayor asociación (V de Cramér = 0.244, p &lt; 0.0001). Los viajes frecuentes también elevan la rotación a 24.91%.
-        </div>
-        <div class="takeaway alert">
-          <strong>2. Puestos comerciales y técnicos iniciales</strong>
-          La rotación no es homogénea: <em>Sales Representative</em> (39.76%) multiplica por 16× la tasa de <em>Research Director</em> ({float(role_low['tasa_rotacion_pct']):.2f}%).
-        </div>
-        <div class="takeaway">
-          <strong>3. Menor ingreso, experiencia y acciones</strong>
-          Quienes abandonan tienen menor mediana de ingreso mensual, menor antigüedad (3 vs. 6 años), menor edad (32 vs. 36 años) y mayor concentración en <code>StockOptionLevel = 0</code> (24.41%).
-        </div>
-        <div class="takeaway">
-          <strong>4. Clima e involucramiento bajos</strong>
-          Los niveles mínimos de involucramiento (33.73%), balance vida-trabajo (31.25%), ambiente (25.35%) y satisfacción laboral (22.84%) muestran tasas muy por encima del 16.12% global.
-        </div>
-      </div>
-    </section>
-
-    <section id="calidad">
-      <h2>Auditoría de datos y limpieza</h2>
-      <div class="card">
+    <main id="contenido">
+      <section id="resumen">
+        <h2>Resumen ejecutivo</h2>
         <p>
-          El archivo crudo (<code>data/raw/WA_Fn-UseC_-HR-Employee-Attrition.csv</code>) se mantuvo intacto y se procesó de forma reproducible mediante Python (<code>pandas</code> y <code>scipy</code>):
+          De los <strong>{fmt_int(n_total)} empleados</strong> analizados, <strong>{fmt_int(n_yes)} ({tasa_global:.2f}%)</strong> registran rotación.
+          Las pruebas bivariadas confirman que la salida no se distribuye al azar: se concentra de forma estadísticamente
+          significativa en personal con horas extra, puestos comerciales o técnicos iniciales, menor compensación y puntajes bajos de clima laboral.
         </p>
-        <ul>
-          <li><strong>Integridad</strong>: {escape(str(limpieza['filas_antes']))} filas antes y {escape(str(limpieza['filas_despues']))} después; <strong>{escape(str(limpieza['nulos_despues']))}</strong> valores faltantes, <strong>{escape(str(limpieza['duplicados_exactos_despues']))}</strong> duplicados exactos y <strong>{escape(str(limpieza['duplicados_EmployeeNumber_despues']))}</strong> duplicados en <code>EmployeeNumber</code>.</li>
-          <li><strong>Columnas constantes eliminadas</strong>: {escape(str(limpieza['columnas_eliminadas_constantes']))}.</li>
-          <li><strong>Normalización y derivadas</strong>: limpieza de espacios en texto, estandarización de etiquetas en <code>BusinessTravel</code> y creación de 8 columnas derivadas (<code>AttritionFlag</code> y etiquetas ordinales legibles).</li>
-          <li><strong>Validaciones lógicas</strong>: {escape(str(limpieza['errores_logicos_despues']))} inconsistencias en las reglas de coherencia entre edad, ingresos, experiencia y antigüedad. Perfil general: mediana de edad <strong>{med_edad} años</strong>, ingreso mensual <strong>{med_ingreso:,}</strong> y antigüedad <strong>{med_antig} años</strong>.</li>
-        </ul>
-      </div>
-    </section>
 
-    <section id="p1">
-      <h2>P1 · Rotación por departamento y puesto de trabajo</h2>
-      <div class="card">
+        <div class="stat-strip" aria-label="Indicadores principales">
+          <div class="stat-item is-primary">
+            <div class="stat-label">Rotación global</div>
+            <div class="stat-value">{tasa_global:.2f}%</div>
+            <div class="stat-note">{fmt_int(n_yes)} de {fmt_int(n_total)} empleados</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-label">Con horas extra</div>
+            <div class="stat-value">{float(ot_yes['tasa_rotacion_pct']):.2f}%</div>
+            <div class="stat-note">vs. {float(ot_no['tasa_rotacion_pct']):.2f}% sin horas extra (casi 3×)</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-label">Puesto más crítico</div>
+            <div class="stat-value">{float(role_top['tasa_rotacion_pct']):.2f}%</div>
+            <div class="stat-note">{escape(str(role_top['categoria']))} ({int(role_top['salidas'])}/{int(role_top['n'])})</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-label">Brecha salarial</div>
+            <div class="stat-value">{float(inc_row['dif_medianas_si_menos_no']):+,.0f}</div>
+            <div class="stat-note">Mediana {float(inc_row['mediana_si']):,.0f} (Sí) vs. {float(inc_row['mediana_no']):,.0f} (No)</div>
+          </div>
+        </div>
+
+        <h3>Cuatro hallazgos prioritarios</h3>
+        <div class="findings-grid">
+          <article class="finding is-alert">
+            <span class="finding-tag">FACTOR PRINCIPAL · V = 0.244</span>
+            <h4>Sobrecarga laboral (horas extra y viajes)</h4>
+            <p>
+              <code>OverTime</code> presenta la asociación categórica más fuerte del estudio (p &lt; 0.0001).
+              Los viajes frecuentes también elevan la rotación a 24.91% frente a 8.00% en quienes no viajan.
+            </p>
+          </article>
+          <article class="finding is-alert">
+            <span class="finding-tag">FOCALIZACIÓN · V = 0.242</span>
+            <h4>Alta heterogeneidad por puesto</h4>
+            <p>
+              <em>Sales Representative</em> (39.76%) multiplica por casi 16× la tasa de <em>Research Director</em>
+              ({float(role_low['tasa_rotacion_pct']):.2f}%). <em>Laboratory Technician</em> (23.94%) y <em>Human Resources</em> (23.08%) también superan el promedio.
+            </p>
+          </article>
+          <article class="finding">
+            <span class="finding-tag">COMPENSACIÓN Y ANTIGÜEDAD · p &lt; 0.0001</span>
+            <h4>Menor ingreso, experiencia y acciones</h4>
+            <p>
+              Quienes abandonan tienen menor mediana de ingreso, menos años en la empresa (3 vs. 6), menor edad (32 vs. 36)
+              y mayor concentración en <code>StockOptionLevel = 0</code> (24.41%).
+            </p>
+          </article>
+          <article class="finding">
+            <span class="finding-tag">CLIMA LABORAL · p &lt; 0.001</span>
+            <h4>Riesgo concentrado en niveles mínimos</h4>
+            <p>
+              Los niveles más bajos de involucramiento (33.73%), balance vida-trabajo (31.25%), ambiente (25.35%)
+              y satisfacción laboral (22.84%) muestran saltos marcados por encima del 16.12% global.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section id="calidad">
+        <h2>Auditoría de datos y limpieza</h2>
         <p>
-          Aunque <strong>Sales</strong> (20.63%) y <strong>Human Resources</strong> (19.05%) superan a <strong>Research &amp; Development</strong> (13.84%), el análisis por puesto revela el foco real del problema: <strong>Sales Representative</strong> (39.76%), <strong>Laboratory Technician</strong> (23.94%) y <strong>Human Resources</strong> (23.08%) concentran las mayores salidas, mientras que cargos directivos registran menos del 7%.
+          El archivo original (<code>data/raw/WA_Fn-UseC_-HR-Employee-Attrition.csv</code>) se conservó intacto
+          y se auditó mediante scripts reproducibles en Python antes del análisis estadístico:
+        </p>
+        <ul class="audit-list">
+          <li><strong>Integridad y unicidad:</strong> {escape(str(limpieza['filas_antes']))} filas de entrada y {escape(str(limpieza['filas_despues']))} de salida; <strong>{escape(str(limpieza['nulos_despues']))}</strong> valores faltantes, <strong>{escape(str(limpieza['duplicados_exactos_despues']))}</strong> duplicados exactos y <strong>{escape(str(limpieza['duplicados_EmployeeNumber_despues']))}</strong> duplicados en <code>EmployeeNumber</code>.</li>
+          <li><strong>Variables constantes descartadas:</strong> {escape(str(limpieza['columnas_eliminadas_constantes']))}.</li>
+          <li><strong>Normalización y derivadas:</strong> limpieza de espacios en texto, estandarización de <code>BusinessTravel</code> y creación de 8 columnas derivadas (<code>AttritionFlag</code> y etiquetas ordinales).</li>
+          <li><strong>Coherencia lógica:</strong> {escape(str(limpieza['errores_logicos_despues']))} inconsistencias en las reglas de edad, ingresos, experiencia y antigüedad. Perfil general: mediana de edad <strong>{med_edad} años</strong>, ingreso mensual <strong>{med_ingreso:,}</strong> y antigüedad <strong>{med_antig} años</strong>.</li>
+        </ul>
+      </section>
+
+      <section id="p1">
+        <h2>P1 · Rotación por departamento y puesto de trabajo</h2>
+        <p>
+          A nivel de departamento, <strong>Sales</strong> (20.63%) y <strong>Human Resources</strong> (19.05%)
+          superan a <strong>Research &amp; Development</strong> (13.84%). Sin embargo, desagregar por puesto revela dónde
+          se concentra realmente el riesgo: <strong>Sales Representative</strong> (39.76%), <strong>Laboratory Technician</strong> (23.94%)
+          y <strong>Human Resources</strong> (23.08%), frente a tasas inferiores al 7% en cargos directivos.
         </p>
         <figure>
           <img src="assets/graficos/01_p1_departamento_y_puesto.png" alt="Gráfico de barras horizontales comparando tasa de rotación por departamento y puesto de trabajo frente al 16.12% global" width="2800" height="1200">
-          <figcaption>Figura 1. Tasa de rotación por departamento y puesto de trabajo. Las barras en coral superan la tasa global de 16.12%.</figcaption>
+          <figcaption><strong>Figura 1.</strong> Tasa de rotación por departamento y puesto de trabajo. Las barras en rojo coral superan la línea de referencia global (16.12%).</figcaption>
         </figure>
-      </div>
-    </section>
+      </section>
 
-    <section id="p2">
-      <h2>P2 · Condiciones laborales: horas extra, viajes y distancia</h2>
-      <div class="card">
+      <section id="p2">
+        <h2>P2 · Condiciones laborales: horas extra, viajes y distancia</h2>
         <p>
-          Las tres variables de condiciones laborales presentan asociación estadísticamente significativa con la rotación. <strong>OverTime</strong> muestra la diferencia más marcada (30.53% vs. 10.44%), seguida por <strong>BusinessTravel</strong> (24.91% en viajes frecuentes frente a 8.00% sin viajes). Quienes abandonan también viven ligeramente más lejos del trabajo (mediana 9 vs. 7; Mann-Whitney p = 0.0024).
+          Las tres variables operativas muestran asociación significativa con la rotación. Quienes trabajan horas extra
+          rotan al <strong>30.53%</strong> frente al <strong>10.44%</strong> de quienes no lo hacen; en viajes de negocio,
+          la tasa pasa de <strong>8.00%</strong> (sin viajes) a <strong>24.91%</strong> (viajes frecuentes). La distancia del hogar
+          al trabajo también es ligeramente mayor en quienes se van (mediana 9 vs. 7; Mann-Whitney p = 0.0024).
         </p>
         <figure>
           <img src="assets/graficos/02_p2_condiciones_laborales.png" alt="Panel de tres gráficos mostrando rotación por horas extra, frecuencia de viajes y boxplot de distancia al hogar" loading="lazy" width="3000" height="1080">
-          <figcaption>Figura 2. Asociación entre horas extra, viajes de negocio y distancia hogar-trabajo con la rotación.</figcaption>
+          <figcaption><strong>Figura 2.</strong> Relación de horas extra, frecuencia de viajes y distancia hogar-trabajo con la rotación de empleados.</figcaption>
         </figure>
-      </div>
-    </section>
+      </section>
 
-    <section id="p3">
-      <h2>P3 · Compensación, trayectoria y correlaciones</h2>
-      <div class="card">
+      <section id="p3">
+        <h2>P3 · Compensación, trayectoria y correlaciones</h2>
         <p>
-          Existe una diferencia clara y consistente en compensación y trayectoria: los trabajadores que dejan la empresa tienen menor ingreso mensual (mediana 3,202 vs. 5,204), son más jóvenes (32 vs. 36 años), cuentan con menos antigüedad (3 vs. 6 años) y en su mayoría carecen de opciones sobre acciones (24.41% en <code>StockOptionLevel = 0</code> frente a 7.59% en nivel 2).
+          Los trabajadores que abandonan la organización perciben un ingreso mensual menor (mediana 3,202 vs. 5,204),
+          son más jóvenes (32 vs. 36 años), acumulan menor antigüedad (3 vs. 6 años) y en mayor proporción no cuentan
+          con opciones sobre acciones (24.41% en Nivel 0 frente a 7.59% en Nivel 2).
         </p>
         <figure>
           <img src="assets/graficos/03_p3_compensacion_y_trayectoria.png" alt="Panel de cuatro gráficos: boxplots de ingreso mensual, edad y antigüedad por rotación, y barras de tasa de rotación por nivel de opciones sobre acciones" loading="lazy" width="2700" height="1900">
-          <figcaption>Figura 3. Comparación de distribuciones de ingreso, edad, antigüedad y tasa de rotación por nivel de opciones sobre acciones.</figcaption>
+          <figcaption><strong>Figura 3.</strong> Distribuciones comparativas de ingreso mensual, edad y antigüedad (Mann-Whitney U), junto con la tasa de rotación por nivel de opciones sobre acciones.</figcaption>
         </figure>
         <figure>
           <img src="assets/graficos/04_p3_correlaciones_spearman.png" alt="Mapa de calor de la matriz de correlación de Spearman entre las 15 variables clave y AttritionFlag" loading="lazy" width="2400" height="1900">
-          <figcaption>Figura 4. Matriz de correlación de Spearman. Las variables de trayectoria e ingreso muestran fuerte colinealidad entre sí (por ejemplo, JobLevel y MonthlyIncome, r_s = 0.92) y correlaciones inversas moderadas con AttritionFlag.</figcaption>
+          <figcaption><strong>Figura 4.</strong> Matriz de correlación de Spearman. Se observa alta colinealidad entre variables de trayectoria e ingreso (por ejemplo, <code>JobLevel</code> y <code>MonthlyIncome</code>, r<sub>s</sub> = 0.92) y asociaciones inversas moderadas con <code>AttritionFlag</code>.</figcaption>
         </figure>
-      </div>
-    </section>
+      </section>
 
-    <section id="p4">
-      <h2>P4 · Satisfacción y clima laboral</h2>
-      <div class="card">
+      <section id="p4">
+        <h2>P4 · Satisfacción y clima laboral</h2>
         <p>
-          Los cuatro indicadores de percepción laboral analizados presentan asociación significativa con la rotación (p &lt; 0.001 en todos los casos). El salto más pronunciado ocurre al pasar del nivel mínimo al segundo nivel: en <strong>JobInvolvement</strong> cae de 33.73% a 18.93%, en <strong>WorkLifeBalance</strong> de 31.25% a 16.86% y en <strong>EnvironmentSatisfaction</strong> de 25.35% a 14.98%.
+          Los cuatro indicadores de satisfacción y clima laboral muestran una relación significativa con la rotación (p &lt; 0.001).
+          El cambio más brusco se produce al salir del nivel mínimo (nivel 1): en involucramiento laboral la tasa cae de
+          <strong>33.73%</strong> a <strong>18.93%</strong>, y en balance vida-trabajo de <strong>31.25%</strong> a <strong>16.86%</strong>.
         </p>
         <figure>
           <img src="assets/graficos/05_p4_satisfaccion_y_clima.png" alt="Panel de cuatro gráficos de barras con tasa de rotación por nivel ordinal de involucramiento, satisfacción ambiental, satisfacción laboral y balance vida-trabajo" loading="lazy" width="2700" height="1840">
-          <figcaption>Figura 5. Tasa de rotación según niveles ordinales (1 a 4) de satisfacción y clima laboral frente al promedio global (16.12%).</figcaption>
+          <figcaption><strong>Figura 5.</strong> Tasa de rotación según niveles ordinales (1 a 4) de clima e involucramiento laboral frente al promedio global (16.12%).</figcaption>
         </figure>
-      </div>
-    </section>
+      </section>
 
-    <section id="pruebas">
-      <h2>Resumen de pruebas estadísticas</h2>
-      <p>
-        Todas las tablas provienen directamente de <code>outputs/tablas/03_pruebas_chi_cuadrado.csv</code> y
-        <code>outputs/tablas/03_comparacion_numericas.csv</code> (umbral de significancia &alpha; = 0.05).
-      </p>
+      <section id="pruebas">
+        <h2>Resumen de pruebas estadísticas</h2>
+        <p>
+          Tablas generadas directamente desde <code>outputs/tablas/03_pruebas_chi_cuadrado.csv</code> y
+          <code>outputs/tablas/03_comparacion_numericas.csv</code> con umbral de significancia &alpha; = 0.05.
+        </p>
 
-      <div class="table-region" tabindex="0" role="region" aria-labelledby="cap-chi">
-        <table>
-          <caption id="cap-chi">Tabla 1. Pruebas chi-cuadrado de independencia frente a Attrition (Top 12 ordenadas por p-valor)</caption>
-          <thead>
-            <tr>
-              <th scope="col">Variable</th>
-              <th scope="col" class="num">Categorías</th>
-              <th scope="col" class="num">&chi;&sup2;</th>
-              <th scope="col" class="num">g.l.</th>
-              <th scope="col" class="num">p-valor</th>
-              <th scope="col" class="num">V de Cramér</th>
-              <th scope="col">Significativa</th>
-            </tr>
-          </thead>
-          <tbody>
-            {''.join(chi_rows_html)}
-          </tbody>
-        </table>
-      </div>
+        <div class="table-region" tabindex="0" role="region" aria-labelledby="cap-chi">
+          <table>
+            <caption id="cap-chi">Tabla 1. Pruebas chi-cuadrado de independencia frente a Attrition (Top 12 por p-valor)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Variable</th>
+                <th scope="col" class="num">Categorías</th>
+                <th scope="col" class="num">&chi;&sup2;</th>
+                <th scope="col" class="num">g.l.</th>
+                <th scope="col" class="num">p-valor</th>
+                <th scope="col" class="num">V de Cramér</th>
+                <th scope="col">Resultado (&alpha;=0.05)</th>
+              </tr>
+            </thead>
+            <tbody>
+              {''.join(chi_rows_html)}
+            </tbody>
+          </table>
+        </div>
 
-      <br>
+        <div class="table-region" tabindex="0" role="region" aria-labelledby="cap-mw">
+          <table>
+            <caption id="cap-mw">Tabla 2. Comparación entre grupos (Mann-Whitney U y Spearman) para variables numéricas/ordinales (Top 12)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Variable</th>
+                <th scope="col" class="num">Mediana (Sí)</th>
+                <th scope="col" class="num">Mediana (No)</th>
+                <th scope="col" class="num">Dif. medianas</th>
+                <th scope="col" class="num">p-valor (MW)</th>
+                <th scope="col" class="num">Spearman r<sub>s</sub></th>
+                <th scope="col">Resultado (&alpha;=0.05)</th>
+              </tr>
+            </thead>
+            <tbody>
+              {''.join(num_rows_html)}
+            </tbody>
+          </table>
+        </div>
+      </section>
 
-      <div class="table-region" tabindex="0" role="region" aria-labelledby="cap-mw">
-        <table>
-          <caption id="cap-mw">Tabla 2. Comparación entre grupos (Mann-Whitney U y Spearman) para variables numéricas/ordinales (Top 12)</caption>
-          <thead>
-            <tr>
-              <th scope="col">Variable</th>
-              <th scope="col" class="num">Mediana (Sí)</th>
-              <th scope="col" class="num">Mediana (No)</th>
-              <th scope="col" class="num">Dif. medianas</th>
-              <th scope="col" class="num">p-valor (MW)</th>
-              <th scope="col" class="num">Spearman r<sub>s</sub></th>
-              <th scope="col">Significativa</th>
-            </tr>
-          </thead>
-          <tbody>
-            {''.join(num_rows_html)}
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <section id="recomendaciones">
-      <h2>Implicaciones prácticas y limitaciones metodológicas</h2>
-      <div class="card">
-        <h3>Prioridades sugeridas para RR. HH.</h3>
-        <ul>
-          <li><strong>Gestión de horas extra y viajes</strong>: auditar carga operativa en equipos con alto <code>OverTime</code> y viajes frecuentes, especialmente en el área comercial.</li>
-          <li><strong>Retención temprana y roles críticos</strong>: enfocar planes de acompañamiento y revisión salarial en los primeros 3 años de antigüedad y en puestos como <em>Sales Representative</em> y <em>Laboratory Technician</em>.</li>
-          <li><strong>Alerta temprana de clima</strong>: monitorear empleados con puntajes mínimos (nivel 1) en involucramiento, balance vida-trabajo y ambiente laboral, donde la rotación supera el 25%–33%.</li>
+      <section id="implicaciones">
+        <h2>Implicaciones prácticas y limitaciones</h2>
+        <ul class="audit-list">
+          <li><strong>Control de sobrecarga operativa:</strong> auditar la distribución de horas extra y viajes frecuentes en el área comercial, donde se concentra el mayor riesgo relativo.</li>
+          <li><strong>Retención temprana y roles críticos:</strong> diseñar planes de acompañamiento y revisión salarial durante los primeros 3 años de antigüedad, priorizando puestos como <em>Sales Representative</em> y <em>Laboratory Technician</em>.</li>
+          <li><strong>Alertas tempranas de clima:</strong> hacer seguimiento prioritario a equipos con puntajes en el nivel mínimo (nivel 1) de involucramiento, balance vida-trabajo o satisfacción ambiental.</li>
         </ul>
-      </div>
-      <div class="note-box">
-        <strong>Limitaciones y transparencia metodológica:</strong> este estudio se basa en el dataset sintético
-        <em>IBM HR Analytics Employee Attrition</em> (n = {fmt_int(n_total)}, {fmt_int(n_no)} permanecen y {fmt_int(n_yes)} salen).
-        Al ser un corte transversal sin fechas, los resultados muestran <strong>asociaciones estadísticas</strong> y no relaciones causales;
-        además, variables como ingreso, nivel jerárquico y años de experiencia presentan alta colinealidad entre sí.
-      </div>
-    </section>
-  </main>
+
+        <div class="method-note">
+          <strong>Limitaciones metodológicas:</strong> este análisis utiliza el conjunto de datos educativo/sintético
+          <em>IBM HR Analytics Employee Attrition</em> (n = {fmt_int(n_total)}; {fmt_int(n_no)} permanecen y {fmt_int(n_yes)} salen).
+          Al tratarse de un corte transversal sin fechas, los hallazgos reflejan <strong>asociaciones estadísticas</strong> y no causalidad;
+          adicionalmente, el ingreso mensual, el nivel jerárquico y los años de experiencia están fuertemente correlacionados entre sí.
+        </div>
+      </section>
+    </main>
+  </div>
 
   <footer>
-    <div class="container">
-      Proyecto reproducible en Python (<code>pandas</code>, <code>scipy</code>, <code>matplotlib</code>, <code>seaborn</code>).
-      Todas las cifras, tablas y gráficos de esta página fueron generados automáticamente desde <code>outputs/</code>.
+    <div class="footer-inner">
+      <span>Proyecto reproducible en Python (<code>pandas</code>, <code>scipy</code>, <code>matplotlib</code>, <code>seaborn</code>).</span>
+      <span><a href="https://github.com/Francodc18/analisis-rotacion-empleados">Ver repositorio en GitHub</a></span>
     </div>
   </footer>
 </body>

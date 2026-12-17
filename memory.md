@@ -28,7 +28,7 @@
 - Ninguna (repositorio confirmado y creado: `Francodc18/analisis-rotacion-empleados`).
 
 ## 5. Próximo paso concreto
-Opcional (mejora visual post-v1): evaluar e instalar la skill de diseño `pbakaus/impeccable` para refinar la presentación visual de `docs/index.html` (manteniendo estrictamente todas las cifras, tablas y gráficos desde `outputs/`).
+Proyecto v1 publicado y pulido visualmente en `https://francodc18.github.io/analisis-rotacion-empleados/`. Listo para entrega académica y portafolio técnico.
 
 ## 6. Registro de IA
 
@@ -41,3 +41,4 @@ Opcional (mejora visual post-v1): evaluar e instalar la skill de diseño `pbakau
 | 2026-12-17 | Ejecutar Etapa 3 (análisis estadístico descriptivo, correlaciones y pruebas de hipótesis). | Se creó y ejecutó `analysis/03_analisis.py` (se corrigió `groupby` cuando columna y etiqueta coinciden); se exportaron 5 tablas resumen en `outputs/tablas/`. | Ejecución de `.venv/Scripts/python.exe analysis/03_analisis.py` (exit 0; chi-cuadrado + Cramér's V, Mann-Whitney U y correlación de Spearman verificados). |
 | 2026-12-17 | Ejecutar Etapa 4 (gráficos estáticos PNG con Matplotlib y Seaborn). | Se creó y ejecutó `analysis/04_graficos.py`; tras inspección visual se añadieron fondos blancos a etiquetas sobre líneas de referencia, formato entero en `StockOptionLevel` y `set_xticks` explícitos. | Ejecución limpia sin warnings (exit 0) e inspección visual directa de los 5 PNG en `outputs/graficos/`. |
 | 2026-12-17 | Ejecutar Etapa 5 (generar `docs/index.html`, crear repo en GitHub y desplegar en GitHub Pages). | Se creó `analysis/05_construir_web.py` (siguiendo tablas accesibles de Modern Web Guidance), `docs/index.html`, `README.md`, repo `Francodc18/analisis-rotacion-empleados` y push a `main`; se corrigió el origen de Pages de `/ (root)` a `/docs`. | HTTP 200 verificado en `https://francodc18.github.io/analisis-rotacion-empleados/` (`25,939` bytes) y en los 5 PNG de `assets/graficos/`. |
+| 2026-12-17 | Instalar `pbakaus/impeccable` y mejorar el diseño visual de `docs/index.html`. | Se instaló `impeccable` en `.agent/skills/impeccable/`; se rediseñó `analysis/05_construir_web.py` en estilo editorial (Read mode: `Newsreader` + `Source Sans 3` + `IBM Plex Mono`, barra lateral fija, franja de indicadores sin bordes gruesos, tablas con margen interno y contraste WCAG AA). | `impeccable detect docs/index.html` pasó de `7` antipatrones a `0` antipatrones y `0` avisos (exit 0), y cambios subidos a `main`. |
