@@ -1,0 +1,15 @@
+metrica,valor
+filas_antes,1470
+filas_despues,1470
+columnas_antes,35
+columnas_eliminadas_constantes,"3 (EmployeeCount, Over18, StandardHours)"
+columnas_derivadas_creadas,"8 (AttritionFlag, EducationLabel, EnvironmentSatisfactionLabel, JobInvolvementLabel, JobSatisfactionLabel, RelationshipSatisfactionLabel, WorkLifeBalanceLabel, PerformanceRatingLabel)"
+columnas_despues,40
+nulos_antes,0
+nulos_despues,0
+duplicados_exactos_antes,0
+duplicados_exactos_despues,0
+duplicados_EmployeeNumber_antes,0
+duplicados_EmployeeNumber_despues,0
+errores_logicos_despues,0
+tasa_attrition_pct,16.12

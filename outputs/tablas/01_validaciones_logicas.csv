@@ -1,0 +1,10 @@
+regla,registros_validos,registros_invalidos,cumple
+Age >= 18,1470,0,True
+MonthlyIncome > 0,1470,0,True
+DistanceFromHome > 0,1470,0,True
+TotalWorkingYears >= 0,1470,0,True
+YearsAtCompany <= TotalWorkingYears,1470,0,True
+YearsInCurrentRole <= YearsAtCompany,1470,0,True
+YearsSinceLastPromotion <= YearsAtCompany,1470,0,True
+YearsWithCurrManager <= YearsAtCompany,1470,0,True
+TotalWorkingYears <= Age - 14,1470,0,True

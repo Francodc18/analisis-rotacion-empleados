@@ -1,0 +1,36 @@
+columna,tipo,nulos,porcentaje_nulos,valores_unicos,es_constante,min_o_ejemplo,max_o_ejemplo
+Age,int64,0,0.0,43,False,18,60
+Attrition,str,0,0.0,2,False,No,Yes
+BusinessTravel,str,0,0.0,3,False,Non-Travel,Travel_Rarely
+DailyRate,int64,0,0.0,886,False,102,1499
+Department,str,0,0.0,3,False,Human Resources,Sales
+DistanceFromHome,int64,0,0.0,29,False,1,29
+Education,int64,0,0.0,5,False,1,5
+EducationField,str,0,0.0,6,False,Human Resources,Technical Degree
+EmployeeCount,int64,0,0.0,1,True,1,1
+EmployeeNumber,int64,0,0.0,1470,False,1,2068
+EnvironmentSatisfaction,int64,0,0.0,4,False,1,4
+Gender,str,0,0.0,2,False,Female,Male
+HourlyRate,int64,0,0.0,71,False,30,100
+JobInvolvement,int64,0,0.0,4,False,1,4
+JobLevel,int64,0,0.0,5,False,1,5
+JobRole,str,0,0.0,9,False,Healthcare Representative,Sales Representative
+JobSatisfaction,int64,0,0.0,4,False,1,4
+MaritalStatus,str,0,0.0,3,False,Divorced,Single
+MonthlyIncome,int64,0,0.0,1349,False,1009,19999
+MonthlyRate,int64,0,0.0,1427,False,2094,26999
+NumCompaniesWorked,int64,0,0.0,10,False,0,9
+Over18,str,0,0.0,1,True,Y,Y
+OverTime,str,0,0.0,2,False,No,Yes
+PercentSalaryHike,int64,0,0.0,15,False,11,25
+PerformanceRating,int64,0,0.0,2,False,3,4
+RelationshipSatisfaction,int64,0,0.0,4,False,1,4
+StandardHours,int64,0,0.0,1,True,80,80
+StockOptionLevel,int64,0,0.0,4,False,0,3
+TotalWorkingYears,int64,0,0.0,40,False,0,40
+TrainingTimesLastYear,int64,0,0.0,7,False,0,6
+WorkLifeBalance,int64,0,0.0,4,False,1,4
+YearsAtCompany,int64,0,0.0,37,False,0,40
+YearsInCurrentRole,int64,0,0.0,19,False,0,18
+YearsSinceLastPromotion,int64,0,0.0,16,False,0,15
+YearsWithCurrManager,int64,0,0.0,18,False,0,17

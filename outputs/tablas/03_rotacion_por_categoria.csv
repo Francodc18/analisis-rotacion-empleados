@@ -1,0 +1,65 @@
+variable,codigo,categoria,n,salidas,permanecen,tasa_rotacion_pct,diferencia_vs_global_pp
+Department,Sales,Sales,446,92,354,20.63,4.51
+Department,Human Resources,Human Resources,63,12,51,19.05,2.93
+Department,Research & Development,Research & Development,961,133,828,13.84,-2.28
+JobRole,Sales Representative,Sales Representative,83,33,50,39.76,23.64
+JobRole,Laboratory Technician,Laboratory Technician,259,62,197,23.94,7.82
+JobRole,Human Resources,Human Resources,52,12,40,23.08,6.96
+JobRole,Sales Executive,Sales Executive,326,57,269,17.48,1.36
+JobRole,Research Scientist,Research Scientist,292,47,245,16.1,-0.02
+JobRole,Manufacturing Director,Manufacturing Director,145,10,135,6.9,-9.22
+JobRole,Healthcare Representative,Healthcare Representative,131,9,122,6.87,-9.25
+JobRole,Manager,Manager,102,5,97,4.9,-11.22
+JobRole,Research Director,Research Director,80,2,78,2.5,-13.62
+OverTime,Yes,Yes,416,127,289,30.53,14.41
+OverTime,No,No,1054,110,944,10.44,-5.68
+BusinessTravel,Travel Frequently,Travel Frequently,277,69,208,24.91,8.79
+BusinessTravel,Travel Rarely,Travel Rarely,1043,156,887,14.96,-1.16
+BusinessTravel,Non-Travel,Non-Travel,150,12,138,8.0,-8.12
+MaritalStatus,Single,Single,470,120,350,25.53,9.41
+MaritalStatus,Married,Married,673,84,589,12.48,-3.64
+MaritalStatus,Divorced,Divorced,327,33,294,10.09,-6.03
+Gender,Male,Male,882,150,732,17.01,0.89
+Gender,Female,Female,588,87,501,14.8,-1.32
+EducationField,Human Resources,Human Resources,27,7,20,25.93,9.81
+EducationField,Technical Degree,Technical Degree,132,32,100,24.24,8.12
+EducationField,Marketing,Marketing,159,35,124,22.01,5.89
+EducationField,Life Sciences,Life Sciences,606,89,517,14.69,-1.43
+EducationField,Medical,Medical,464,63,401,13.58,-2.54
+EducationField,Other,Other,82,11,71,13.41,-2.71
+JobLevel,1.0,1.0,543,143,400,26.34,10.22
+JobLevel,2.0,2.0,534,52,482,9.74,-6.38
+JobLevel,3.0,3.0,218,32,186,14.68,-1.44
+JobLevel,4.0,4.0,106,5,101,4.72,-11.4
+JobLevel,5.0,5.0,69,5,64,7.25,-8.87
+StockOptionLevel,0.0,0.0,631,154,477,24.41,8.29
+StockOptionLevel,1.0,1.0,596,56,540,9.4,-6.72
+StockOptionLevel,2.0,2.0,158,12,146,7.59,-8.53
+StockOptionLevel,3.0,3.0,85,15,70,17.65,1.53
+JobSatisfaction,1,Low,289,66,223,22.84,6.72
+JobSatisfaction,2,Medium,280,46,234,16.43,0.31
+JobSatisfaction,3,High,442,73,369,16.52,0.4
+JobSatisfaction,4,Very High,459,52,407,11.33,-4.79
+EnvironmentSatisfaction,1,Low,284,72,212,25.35,9.23
+EnvironmentSatisfaction,2,Medium,287,43,244,14.98,-1.14
+EnvironmentSatisfaction,3,High,453,62,391,13.69,-2.43
+EnvironmentSatisfaction,4,Very High,446,60,386,13.45,-2.67
+WorkLifeBalance,1,Bad,80,25,55,31.25,15.13
+WorkLifeBalance,2,Good,344,58,286,16.86,0.74
+WorkLifeBalance,3,Better,893,127,766,14.22,-1.9
+WorkLifeBalance,4,Best,153,27,126,17.65,1.53
+JobInvolvement,1,Low,83,28,55,33.73,17.61
+JobInvolvement,2,Medium,375,71,304,18.93,2.81
+JobInvolvement,3,High,868,125,743,14.4,-1.72
+JobInvolvement,4,Very High,144,13,131,9.03,-7.09
+RelationshipSatisfaction,1,Low,276,57,219,20.65,4.53
+RelationshipSatisfaction,2,Medium,303,45,258,14.85,-1.27
+RelationshipSatisfaction,3,High,459,71,388,15.47,-0.65
+RelationshipSatisfaction,4,Very High,432,64,368,14.81,-1.31
+Education,1,Below College,170,31,139,18.24,2.12
+Education,2,College,282,44,238,15.6,-0.52
+Education,3,Bachelor,572,99,473,17.31,1.19
+Education,4,Master,398,58,340,14.57,-1.55
+Education,5,Doctor,48,5,43,10.42,-5.7
+PerformanceRating,3,Excellent,1244,200,1044,16.08,-0.04
+PerformanceRating,4,Outstanding,226,37,189,16.37,0.25
