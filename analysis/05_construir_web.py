@@ -676,9 +676,9 @@ def main() -> None:
     <div class="masthead-inner">
       <h1>Factores asociados a la rotación de empleados</h1>
       <p class="lead">
-        Estudio estadístico reproducible en Python sobre el dataset <em>IBM HR Analytics Employee Attrition</em>
-        para identificar qué variables laborales, salariales, de trayectoria y de clima se relacionan
-        con la decisión de un trabajador de abandonar la empresa.
+        Estudio estadístico reproducible en Python sobre el dataset simulado <em>IBM HR Analytics Employee Attrition</em>
+        para explorar qué variables laborales, salariales, de trayectoria y de clima muestran asociaciones
+        o diferencias estadísticas frente a la rotación de empleados (<code>Attrition</code>).
       </p>
       <div class="meta-bar">
         <span><strong>Muestra:</strong> n = {fmt_int(n_total)} registros ({fmt_int(n_yes)} salidas · {tasa_global:.2f}%)</span>
@@ -711,9 +711,10 @@ def main() -> None:
       <section id="resumen">
         <h2>Resumen ejecutivo</h2>
         <p>
-          De los <strong>{fmt_int(n_total)} empleados</strong> analizados, <strong>{fmt_int(n_yes)} ({tasa_global:.2f}%)</strong> registran rotación.
-          Las pruebas bivariadas confirman que la salida no se distribuye al azar: se concentra de forma estadísticamente
-          significativa en personal con horas extra, puestos comerciales o técnicos iniciales, menor compensación y puntajes bajos de clima laboral.
+          De los <strong>{fmt_int(n_total)} registros</strong> analizados, <strong>{fmt_int(n_yes)} ({tasa_global:.2f}%)</strong> corresponden a casos de rotación.
+          Las comparaciones bivariadas muestran diferencias estadísticas entre subgrupos: las tasas más altas de rotación se observan en registros con horas extra,
+          determinados puestos comerciales y técnicos, menores niveles de compensación y puntajes bajos de clima laboral.
+          Estos resultados describen <strong>asociaciones observadas en un dataset simulado</strong> y no demuestran que ninguna variable sea causa directa de la salida.
         </p>
 
         <div class="stat-strip" aria-label="Indicadores principales">
@@ -739,38 +740,38 @@ def main() -> None:
           </div>
         </div>
 
-        <h3>Cuatro hallazgos prioritarios</h3>
+        <h3>Cuatro relaciones más marcadas en los datos</h3>
         <div class="findings-grid">
           <article class="finding is-alert">
-            <span class="finding-tag">FACTOR PRINCIPAL · V = 0.244</span>
-            <h4>Sobrecarga laboral (horas extra y viajes)</h4>
+            <span class="finding-tag">MAYOR ASOCIACIÓN CATEGÓRICA · V = 0.244</span>
+            <h4>Horas extra y frecuencia de viajes</h4>
             <p>
-              <code>OverTime</code> presenta la asociación categórica más fuerte del estudio (p &lt; 0.0001).
-              Los viajes frecuentes también elevan la rotación a 24.91% frente a 8.00% en quienes no viajan.
+              <code>OverTime</code> presenta la asociación categórica más alta del conjunto (30.53% vs. 10.44%, p &lt; 0.0001).
+              En viajes de trabajo también se observa una diferencia amplia: 24.91% en viajes frecuentes frente a 8.00% en el grupo sin viajes.
             </p>
           </article>
           <article class="finding is-alert">
-            <span class="finding-tag">FOCALIZACIÓN · V = 0.242</span>
-            <h4>Alta heterogeneidad por puesto</h4>
+            <span class="finding-tag">DIFERENCIAS POR PUESTO · V = 0.242</span>
+            <h4>Heterogeneidad entre roles laborales</h4>
             <p>
-              <em>Sales Representative</em> (39.76%) multiplica por casi 16× la tasa de <em>Research Director</em>
-              ({float(role_low['tasa_rotacion_pct']):.2f}%). <em>Laboratory Technician</em> (23.94%) y <em>Human Resources</em> (23.08%) también superan el promedio.
+              En <em>Sales Representative</em> se observa una tasa de 39.76% frente a {float(role_low['tasa_rotacion_pct']):.2f}% en <em>Research Director</em>.
+              <em>Laboratory Technician</em> (23.94%) y <em>Human Resources</em> (23.08%) también registran tasas superiores al promedio global.
             </p>
           </article>
           <article class="finding">
-            <span class="finding-tag">COMPENSACIÓN Y ANTIGÜEDAD · p &lt; 0.0001</span>
-            <h4>Menor ingreso, experiencia y acciones</h4>
+            <span class="finding-tag">COMPENSACIÓN Y TRAYECTORIA · p &lt; 0.0001</span>
+            <h4>Menores medianas de ingreso, edad y antigüedad</h4>
             <p>
-              Quienes abandonan tienen menor mediana de ingreso, menos años en la empresa (3 vs. 6), menor edad (32 vs. 36)
-              y mayor concentración en <code>StockOptionLevel = 0</code> (24.41%).
+              El grupo con rotación presenta medianas menores de ingreso mensual (3,202 vs. 5,204 unidades monetarias), antigüedad (3 vs. 6 años) y edad (32 vs. 36 años),
+              así como una tasa mayor en <code>StockOptionLevel = 0</code> (24.41%).
             </p>
           </article>
           <article class="finding">
-            <span class="finding-tag">CLIMA LABORAL · p &lt; 0.001</span>
-            <h4>Riesgo concentrado en niveles mínimos</h4>
+            <span class="finding-tag">CLIMA Y PERCEPCIÓN · p &lt; 0.001</span>
+            <h4>Tasas más altas en los niveles mínimos</h4>
             <p>
-              Los niveles más bajos de involucramiento (33.73%), balance vida-trabajo (31.25%), ambiente (25.35%)
-              y satisfacción laboral (22.84%) muestran saltos marcados por encima del 16.12% global.
+              Los puntajes más bajos de involucramiento (33.73%), balance vida-trabajo (31.25%), ambiente (25.35%)
+              y satisfacción laboral (22.84%) muestran las mayores tasas de rotación observadas, por encima del 16.12% global.
             </p>
           </article>
         </div>
@@ -793,58 +794,61 @@ def main() -> None:
       <section id="p1">
         <h2>P1 · Rotación por departamento y puesto de trabajo</h2>
         <p>
-          A nivel de departamento, <strong>Sales</strong> (20.63%) y <strong>Human Resources</strong> (19.05%)
-          superan a <strong>Research &amp; Development</strong> (13.84%). Sin embargo, desagregar por puesto revela dónde
-          se concentra realmente el riesgo: <strong>Sales Representative</strong> (39.76%), <strong>Laboratory Technician</strong> (23.94%)
-          y <strong>Human Resources</strong> (23.08%), frente a tasas inferiores al 7% en cargos directivos.
+          Por departamento, se observan tasas más altas en <strong>Sales</strong> (20.63%) y <strong>Human Resources</strong> (19.05%)
+          que en <strong>Research &amp; Development</strong> (13.84%). Al desagregar por puesto, las mayores diferencias entre grupos
+          aparecen en <strong>Sales Representative</strong> (39.76%), <strong>Laboratory Technician</strong> (23.94%)
+          y <strong>Human Resources</strong> (23.08%), frente a tasas inferiores al 7% en roles directivos.
         </p>
         <figure>
           <img src="assets/graficos/01_p1_departamento_y_puesto.png" alt="Gráfico de barras horizontales comparando tasa de rotación por departamento y puesto de trabajo frente al 16.12% global" width="2800" height="1200">
-          <figcaption><strong>Figura 1.</strong> Tasa de rotación por departamento y puesto de trabajo. Las barras en rojo coral superan la línea de referencia global (16.12%).</figcaption>
+          <figcaption><strong>Figura 1.</strong> Tasas de rotación observadas por departamento y puesto de trabajo. Las barras en rojo coral corresponden a categorías por encima del promedio global (16.12%).</figcaption>
         </figure>
       </section>
 
       <section id="p2">
         <h2>P2 · Condiciones laborales: horas extra, viajes y distancia</h2>
         <p>
-          Las tres variables operativas muestran asociación significativa con la rotación. Quienes trabajan horas extra
-          rotan al <strong>30.53%</strong> frente al <strong>10.44%</strong> de quienes no lo hacen; en viajes de negocio,
-          la tasa pasa de <strong>8.00%</strong> (sin viajes) a <strong>24.91%</strong> (viajes frecuentes). La distancia del hogar
-          al trabajo también es ligeramente mayor en quienes se van (mediana 9 vs. 7; Mann-Whitney p = 0.0024).
+          En las tres variables operativas se observan diferencias estadísticamente significativas entre grupos.
+          El subgrupo con horas extra registra una rotación de <strong>30.53%</strong> frente a <strong>10.44%</strong> en el subgrupo sin horas extra;
+          en viajes de trabajo se observa <strong>24.91%</strong> en viajes frecuentes frente a <strong>8.00%</strong> en quienes no viajan.
+          La distancia hogar-trabajo también muestra una mediana ligeramente mayor en el grupo con rotación (9 vs. 7; Mann-Whitney p = 0.0024).
+          Estas diferencias reflejan asociaciones descriptivas y pueden convivir con el tipo de puesto o el nivel salarial.
         </p>
         <figure>
           <img src="assets/graficos/02_p2_condiciones_laborales.png" alt="Panel de tres gráficos mostrando rotación por horas extra, frecuencia de viajes y boxplot de distancia al hogar" loading="lazy" width="3000" height="1080">
-          <figcaption><strong>Figura 2.</strong> Relación de horas extra, frecuencia de viajes y distancia hogar-trabajo con la rotación de empleados.</figcaption>
+          <figcaption><strong>Figura 2.</strong> Comparación descriptiva de la rotación según horas extra, frecuencia de viajes y distancia hogar-trabajo.</figcaption>
         </figure>
       </section>
 
       <section id="p3">
         <h2>P3 · Compensación, trayectoria y correlaciones</h2>
         <p>
-          Los trabajadores que abandonan la organización perciben un ingreso mensual menor (mediana 3,202 vs. 5,204),
-          son más jóvenes (32 vs. 36 años), acumulan menor antigüedad (3 vs. 6 años) y en mayor proporción no cuentan
-          con opciones sobre acciones (24.41% en Nivel 0 frente a 7.59% en Nivel 2).
+          Al comparar ambos grupos, los registros con rotación presentan medianas menores en ingreso mensual
+          (3,202 vs. 5,204 unidades monetarias), edad (32 vs. 36 años) y antigüedad en la empresa (3 vs. 6 años).
+          Asimismo, la tasa de rotación observada es mayor en <code>StockOptionLevel = 0</code> (24.41%) que en los niveles 1 (9.40%) y 2 (7.59%).
+          Dado que el ingreso, el nivel jerárquico y la experiencia están fuertemente correlacionados entre sí, estas diferencias no deben atribuirse a una sola variable de manera aislada.
         </p>
         <figure>
           <img src="assets/graficos/03_p3_compensacion_y_trayectoria.png" alt="Panel de cuatro gráficos: boxplots de ingreso mensual, edad y antigüedad por rotación, y barras de tasa de rotación por nivel de opciones sobre acciones" loading="lazy" width="2700" height="1900">
-          <figcaption><strong>Figura 3.</strong> Distribuciones comparativas de ingreso mensual, edad y antigüedad (Mann-Whitney U), junto con la tasa de rotación por nivel de opciones sobre acciones.</figcaption>
+          <figcaption><strong>Figura 3.</strong> Distribuciones comparativas de ingreso mensual, edad y antigüedad (Mann-Whitney U), junto con la tasa de rotación observada por nivel de opciones sobre acciones.</figcaption>
         </figure>
         <figure>
           <img src="assets/graficos/04_p3_correlaciones_spearman.png" alt="Mapa de calor de la matriz de correlación de Spearman entre las 15 variables clave y AttritionFlag" loading="lazy" width="2400" height="1900">
-          <figcaption><strong>Figura 4.</strong> Matriz de correlación de Spearman. Se observa alta colinealidad entre variables de trayectoria e ingreso (por ejemplo, <code>JobLevel</code> y <code>MonthlyIncome</code>, r<sub>s</sub> = 0.92) y asociaciones inversas moderadas con <code>AttritionFlag</code>.</figcaption>
+          <figcaption><strong>Figura 4.</strong> Matriz de correlación de Spearman. Se observa alta colinealidad entre variables de trayectoria e ingreso (por ejemplo, <code>JobLevel</code> y <code>MonthlyIncome</code>, r<sub>s</sub> = 0.92) y correlaciones inversas moderadas con <code>AttritionFlag</code>.</figcaption>
         </figure>
       </section>
 
       <section id="p4">
         <h2>P4 · Satisfacción y clima laboral</h2>
         <p>
-          Los cuatro indicadores de satisfacción y clima laboral muestran una relación significativa con la rotación (p &lt; 0.001).
-          El cambio más brusco se produce al salir del nivel mínimo (nivel 1): en involucramiento laboral la tasa cae de
-          <strong>33.73%</strong> a <strong>18.93%</strong>, y en balance vida-trabajo de <strong>31.25%</strong> a <strong>16.86%</strong>.
+          En los cuatro indicadores ordinales de satisfacción y clima laboral se observan asociaciones estadísticamente significativas con la rotación (p &lt; 0.001).
+          La mayor diferencia entre categorías aparece al comparar el nivel mínimo (nivel 1) con los niveles superiores:
+          en involucramiento laboral la tasa observada es de <strong>33.73%</strong> en el nivel 1 frente a <strong>18.93%</strong> en el nivel 2,
+          y en balance vida-trabajo es de <strong>31.25%</strong> en el nivel 1 frente a <strong>16.86%</strong> en el nivel 2.
         </p>
         <figure>
           <img src="assets/graficos/05_p4_satisfaccion_y_clima.png" alt="Panel de cuatro gráficos de barras con tasa de rotación por nivel ordinal de involucramiento, satisfacción ambiental, satisfacción laboral y balance vida-trabajo" loading="lazy" width="2700" height="1840">
-          <figcaption><strong>Figura 5.</strong> Tasa de rotación según niveles ordinales (1 a 4) de clima e involucramiento laboral frente al promedio global (16.12%).</figcaption>
+          <figcaption><strong>Figura 5.</strong> Tasas de rotación observadas según niveles ordinales (1 a 4) de satisfacción y clima laboral frente a la referencia global (16.12%).</figcaption>
         </figure>
       </section>
 
@@ -852,7 +856,9 @@ def main() -> None:
         <h2>Resumen de pruebas estadísticas</h2>
         <p>
           Tablas generadas directamente desde <code>outputs/tablas/03_pruebas_chi_cuadrado.csv</code> y
-          <code>outputs/tablas/03_comparacion_numericas.csv</code> con umbral de significancia &alpha; = 0.05.
+          <code>outputs/tablas/03_comparacion_numericas.csv</code> con umbral exploratorio &alpha; = 0.05.
+          Debido a que se evaluaron múltiples variables de forma independiente (16 pruebas chi-cuadrado y 21 pruebas Mann-Whitney U sin ajuste por comparaciones múltiples),
+          estos resultados deben interpretarse junto con el tamaño de efecto (V de Cramér, r<sub>s</sub> y diferencia de medianas) y no únicamente a partir del p-valor.
         </p>
 
         <div class="table-region" tabindex="0" role="region" aria-labelledby="cap-chi">
@@ -897,19 +903,23 @@ def main() -> None:
       </section>
 
       <section id="implicaciones">
-        <h2>Implicaciones prácticas y limitaciones</h2>
+        <h2>Posibles áreas a evaluar por RR. HH. y limitaciones</h2>
+        <p>
+          Dado que este conjunto de datos es <strong>simulado</strong> y no representa a una empresa real, los hallazgos no constituyen
+          recomendaciones prescriptivas ni relaciones causales comprobadas. En un entorno organizacional real donde se observaran patrones
+          equivalentes, un equipo de Recursos Humanos podría evaluar las siguientes líneas de indagación:
+        </p>
         <ul class="audit-list">
-          <li><strong>Control de sobrecarga operativa:</strong> auditar la distribución de horas extra y viajes frecuentes en el área comercial, donde se concentra el mayor riesgo relativo.</li>
-          <li><strong>Retención temprana y roles críticos:</strong> diseñar planes de acompañamiento y revisión salarial durante los primeros 3 años de antigüedad, priorizando puestos como <em>Sales Representative</em> y <em>Laboratory Technician</em>.</li>
-          <li><strong>Alertas tempranas de clima:</strong> hacer seguimiento prioritario a equipos con puntajes en el nivel mínimo (nivel 1) de involucramiento, balance vida-trabajo o satisfacción ambiental.</li>
+          <li><strong>Carga de horas extra y viajes (respaldado por P2):</strong> ante la diferencia observada en <code>OverTime</code> (30.53% vs. 10.44%) y <code>BusinessTravel</code> (24.91% en viajes frecuentes vs. 8.00% sin viajes), podría revisarse si la carga operativa se concentra en equipos específicos y cómo se compensa o distribuye.</li>
+          <li><strong>Puestos y etapas tempranas de antigüedad (respaldado por P1 y P3):</strong> considerando las tasas más altas en <em>Sales Representative</em> (39.76%) y <em>Laboratory Technician</em> (23.94%), junto con menores medianas de antigüedad (3 vs. 6 años), ingreso mensual (3,202 vs. 5,204 unidades monetarias) y mayor rotación en <code>StockOptionLevel = 0</code> (24.41%), podría analizarse la competitividad de la compensación y los procesos de incorporación durante los primeros años.</li>
+          <li><strong>Seguimiento de indicadores de clima (respaldado por P4):</strong> dado que el nivel mínimo (nivel 1) de involucramiento (33.73%), balance vida-trabajo (31.25%), ambiente laboral (25.35%) y satisfacción laboral (22.84%) presenta las tasas más elevadas, podría explorarse el uso de encuestas periódicas y entrevistas de seguimiento para comprender las razones detrás de percepciones bajas.</li>
         </ul>
 
         <div class="method-note">
-          <strong>Limitaciones metodológicas:</strong> este análisis utiliza el conjunto de datos educativo/sintético
-          <em>IBM HR Analytics Employee Attrition</em> (n = {fmt_int(n_total)}; {fmt_int(n_no)} permanecen y {fmt_int(n_yes)} salen).
-          Al tratarse de un corte transversal sin fechas, los hallazgos reflejan <strong>asociaciones estadísticas</strong> y no causalidad;
-          adicionalmente, el ingreso mensual, el nivel jerárquico y los años de experiencia están fuertemente correlacionados entre sí,
-          y las variables salariales se reportan en <strong>unidades monetarias</strong> al no confirmarse divisa en la fuente.
+          <strong>Limitaciones del análisis estadístico y de los datos:</strong>
+          <br>1. <strong>Asociación, no causalidad:</strong> al tratarse de un corte transversal bivariado sin fechas ni diseño experimental, las pruebas identifican relaciones estadísticas entre pares de variables, pero no demuestran que una variable provoque directamente la rotación ni controlan el efecto simultáneo de terceros factores (por ejemplo, la alta colinealidad entre ingreso, nivel jerárquico y experiencia).
+          <br>2. <strong>Comparaciones múltiples y efecto del azar:</strong> al aplicar numerosas pruebas de hipótesis de manera independiente (16 chi-cuadrado y 21 Mann-Whitney U con &alpha; = 0.05) sin corrección por pruebas múltiples, aumenta la probabilidad de detectar asociaciones estadísticamente significativas por azar (error Tipo I), especialmente en p-valores cercanos al umbral (0.03–0.05). Por ello, conviene priorizar los resultados con mayor tamaño de efecto (V de Cramér, r<sub>s</sub>) y leer el análisis como exploratorio.
+          <br>3. <strong>Origen simulado y unidades:</strong> el dataset <em>IBM HR Analytics Employee Attrition</em> (n = {fmt_int(n_total)}; {fmt_int(n_no)} permanecen y {fmt_int(n_yes)} salen) es educativo/sintético y no refleja una organización real; además, las variables salariales se reportan en <strong>unidades monetarias</strong> al no confirmarse divisa en la fuente.
         </div>
       </section>
     </main>

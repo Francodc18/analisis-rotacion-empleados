@@ -52,8 +52,15 @@ py -m venv .venv
 
 ---
 
-## Resumen de hallazgos principales (`n = 1,470`, tasa global = `16.12%`)
-- **Horas extra (`OverTime`)**: principal factor categórico asociado ($\chi^2 = 87.56$, $p < 0.0001$, $V = 0.244$). Quienes hacen horas extra rotan al **30.53%** frente a **10.44%** en quienes no hacen horas extra.
-- **Puesto de trabajo (`JobRole`)**: alta heterogeneidad ($\chi^2 = 86.19$, $p < 0.0001$, $V = 0.242$). **Sales Representative** alcanza **39.76%**, seguido por **Laboratory Technician** (**23.94%**) y **Human Resources** (**23.08%**), frente a **2.50%** en **Research Director**.
-- **Compensación y trayectoria**: quienes abandonan presentan menor ingreso mensual (mediana **3,202** vs. **5,204**), menor experiencia total (**7** vs. **10** años), menor antigüedad (**3** vs. **6** años), menor edad (**32** vs. **36** años) y mayor concentración en `StockOptionLevel = 0` (**24.41%**), todas con $p < 0.0001$ (Mann-Whitney U / chi-cuadrado).
-- **Satisfacción y clima laboral**: los niveles más bajos de involucramiento laboral (**33.73%**), balance vida-trabajo (**31.25%**), satisfacción ambiental (**25.35%**) y satisfacción laboral (**22.84%**) muestran tasas significativamente superiores al promedio global ($p < 0.001$).
+## Resumen de asociaciones observadas (`n = 1,470`, tasa global = `16.12%`)
+Los resultados describen diferencias y asociaciones estadísticas en un dataset simulado; no demuestran causalidad directa.
+
+- **Horas extra (`OverTime`)**: mayor asociación categórica observada ($\chi^2 = 87.56$, $p < 0.0001$, $V = 0.244$). El grupo con horas extra registra una tasa de **30.53%** frente a **10.44%** en el grupo sin horas extra.
+- **Puesto de trabajo (`JobRole`)**: amplia variación entre roles ($\chi^2 = 86.19$, $p < 0.0001$, $V = 0.242$). Se observa **39.76%** en **Sales Representative**, **23.94%** en **Laboratory Technician** y **23.08%** en **Human Resources**, frente a **2.50%** en **Research Director**.
+- **Compensación y trayectoria**: los registros con rotación presentan medianas menores de ingreso mensual (**3,202** vs. **5,204** unidades monetarias), experiencia total (**7** vs. **10** años), antigüedad (**3** vs. **6** años) y edad (**32** vs. **36** años), además de una mayor tasa en `StockOptionLevel = 0` (**24.41%**), todas con $p < 0.0001$ (Mann-Whitney U / chi-cuadrado).
+- **Satisfacción y clima laboral**: los niveles mínimos de involucramiento laboral (**33.73%**), balance vida-trabajo (**31.25%**), satisfacción ambiental (**25.35%**) y satisfacción laboral (**22.84%**) registran tasas por encima del promedio global ($p < 0.001$).
+
+### Limitaciones del análisis estadístico
+- **Corte transversal bivariado**: no demuestra causalidad ni controla por variables confusoras (como la colinealidad entre ingreso, nivel jerárquico y experiencia).
+- **Comparaciones múltiples**: se evaluaron numerosas variables de forma independiente (16 pruebas chi-cuadrado y 21 Mann-Whitney U con $\alpha = 0.05$ sin corrección por pruebas múltiples), por lo que algunos resultados cercanos al umbral podrían deberse al azar y deben interpretarse de forma exploratoria junto con el tamaño de efecto.
+- **Datos simulados**: las posibles líneas de evaluación para RR. HH. se plantean a modo exploratorio y no representan recomendaciones para una empresa real.
