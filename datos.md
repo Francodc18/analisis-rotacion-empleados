@@ -30,7 +30,7 @@
 | `Age` | int64 | 18 – 60 | Edad del empleado (años). |
 | `Attrition` | texto | `No`, `Yes` | **Variable objetivo**: si el empleado abandonó la empresa. |
 | `BusinessTravel` | texto | `Non-Travel`, `Travel_Rarely`, `Travel_Frequently` | Frecuencia de viajes de trabajo. |
-| `DailyRate` | int64 | 102 – 1,499 | Tarifa diaria (unidad monetaria sin especificar en el CSV; ref. USD). |
+| `DailyRate` | int64 | 102 – 1,499 | Tarifa diaria (unidades monetarias; divisa no especificada en el CSV). |
 | `Department` | texto | `Human Resources`, `Research & Development`, `Sales` | Departamento al que pertenece. |
 | `DistanceFromHome` | int64 | 1 – 29 | Distancia del hogar al trabajo (unidad no especificada en CSV; ref. millas/km). |
 | `Education` | int64 (ordinal) | 1 – 5 | Nivel educativo (1: Below College, 2: College, 3: Bachelor, 4: Master, 5: Doctor). |
@@ -39,14 +39,14 @@
 | `EmployeeNumber` | int64 | 1 – 2,068 (1,470 únicos) | Identificador único del empleado (clave de verificación, no variable explicativa). |
 | `EnvironmentSatisfaction` | int64 (ordinal) | 1 – 4 | Satisfacción con el ambiente laboral (1: Low, 2: Medium, 3: High, 4: Very High). |
 | `Gender` | texto | `Female`, `Male` | Género registrado. |
-| `HourlyRate` | int64 | 30 – 100 | Tarifa por hora (ref. USD). |
+| `HourlyRate` | int64 | 30 – 100 | Tarifa por hora (unidades monetarias; divisa no especificada en el CSV). |
 | `JobInvolvement` | int64 (ordinal) | 1 – 4 | Nivel de involucramiento laboral (1: Low – 4: Very High). |
 | `JobLevel` | int64 (ordinal) | 1 – 5 | Nivel jerárquico del puesto. |
 | `JobRole` | texto | 9 roles (`Healthcare Representative`, `Human Resources`, `Laboratory Technician`, `Manager`, `Manufacturing Director`, `Research Director`, `Research Scientist`, `Sales Executive`, `Sales Representative`) | Cargo o puesto desempeñado. |
 | `JobSatisfaction` | int64 (ordinal) | 1 – 4 | Satisfacción con el trabajo (1: Low – 4: Very High). |
 | `MaritalStatus` | texto | `Divorced`, `Married`, `Single` | Estado civil. |
-| `MonthlyIncome` | int64 | 1,009 – 19,999 | Ingreso mensual (ref. USD). |
-| `MonthlyRate` | int64 | 2,094 – 26,999 | Tarifa mensual interna (ref. USD). |
+| `MonthlyIncome` | int64 | 1,009 – 19,999 | Ingreso mensual (unidades monetarias; divisa no especificada en el CSV). |
+| `MonthlyRate` | int64 | 2,094 – 26,999 | Tarifa mensual interna (unidades monetarias; divisa no especificada en el CSV). |
 | `NumCompaniesWorked` | int64 | 0 – 9 | Número de empresas en las que trabajó previamente. |
 | `Over18` | texto | `Y` (constante) | Indicador de mayoría de edad (a eliminar en limpieza). |
 | `OverTime` | texto | `No`, `Yes` | Si realiza horas extra. |

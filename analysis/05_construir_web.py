@@ -735,7 +735,7 @@ def main() -> None:
           <div class="stat-item">
             <div class="stat-label">Brecha salarial</div>
             <div class="stat-value">{float(inc_row['dif_medianas_si_menos_no']):+,.0f}</div>
-            <div class="stat-note">Mediana {float(inc_row['mediana_si']):,.0f} (Sí) vs. {float(inc_row['mediana_no']):,.0f} (No)</div>
+            <div class="stat-note">Mediana {float(inc_row['mediana_si']):,.0f} (Sí) vs. {float(inc_row['mediana_no']):,.0f} (No) en unidades monetarias</div>
           </div>
         </div>
 
@@ -908,7 +908,8 @@ def main() -> None:
           <strong>Limitaciones metodológicas:</strong> este análisis utiliza el conjunto de datos educativo/sintético
           <em>IBM HR Analytics Employee Attrition</em> (n = {fmt_int(n_total)}; {fmt_int(n_no)} permanecen y {fmt_int(n_yes)} salen).
           Al tratarse de un corte transversal sin fechas, los hallazgos reflejan <strong>asociaciones estadísticas</strong> y no causalidad;
-          adicionalmente, el ingreso mensual, el nivel jerárquico y los años de experiencia están fuertemente correlacionados entre sí.
+          adicionalmente, el ingreso mensual, el nivel jerárquico y los años de experiencia están fuertemente correlacionados entre sí,
+          y las variables salariales se reportan en <strong>unidades monetarias</strong> al no confirmarse divisa en la fuente.
         </div>
       </section>
     </main>

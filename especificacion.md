@@ -42,7 +42,7 @@
 - **Origen sintético**: El archivo corresponde al conjunto de datos educativo *IBM HR Analytics Employee Attrition & Performance*; los resultados tienen fines analíticos y académicos, no corresponden a empleados reales.
 - **Corte transversal**: No existe fecha de contratación ni fecha de salida, por lo que se identifican **asociaciones estadísticas**, no relaciones causales ni tendencias temporales.
 - **Desbalance de clases**: La rotación representa el 16.12% (237 de 1,470 registros); en subgrupos pequeños (por ejemplo, ciertos puestos), las tasas deben interpretarse junto con su tamaño de muestra (`n`).
-- **Unidades monetarias**: `MonthlyIncome`, `DailyRate`, `HourlyRate` y `MonthlyRate` no especifican divisa en el CSV (en la documentación estándar del dataset IBM se reportan en USD; se indicará como nota metodológica).
+- **Unidades monetarias**: `MonthlyIncome`, `DailyRate`, `HourlyRate` y `MonthlyRate` no especifican divisa en el CSV ni en la documentación oficial de Kaggle; por rigor metodológico se expresan en **unidades monetarias** sin asumir moneda.
 
 ## 7. Criterios de aceptación
 

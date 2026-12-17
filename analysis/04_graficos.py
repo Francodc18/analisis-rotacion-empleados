@@ -227,7 +227,7 @@ def plot_p3_boxplots(df: pd.DataFrame, cat_df: pd.DataFrame, chi_df: pd.DataFram
     )
 
     specs = [
-        ("MonthlyIncome", "Ingreso mensual (ref. USD)", axes[0, 0]),
+        ("MonthlyIncome", "Ingreso mensual (unidades monetarias)", axes[0, 0]),
         ("Age", "Edad (años)", axes[0, 1]),
         ("YearsAtCompany", "Antigüedad en la empresa (años)", axes[1, 0]),
     ]
