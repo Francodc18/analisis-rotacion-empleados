@@ -113,7 +113,37 @@
       line-height: 1.6;
       color: var(--ink-soft);
       max-width: 66ch;
-      margin: 0 0 1.5rem;
+      margin: 0 0 1.15rem;
+    }
+
+    .research-question {
+      max-width: 66ch;
+      margin: 0 0 1.4rem;
+      padding: 0.85rem 1.1rem;
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+    }
+
+    .research-question-label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--petrol);
+      margin-bottom: 0.3rem;
+    }
+
+    .research-question p {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.04rem;
+      font-style: italic;
+      line-height: 1.5;
+      color: var(--ink);
+      max-width: none;
     }
 
     .meta-bar {
@@ -576,6 +606,10 @@
         para explorar qué variables laborales, salariales, de trayectoria y de clima muestran asociaciones
         o diferencias estadísticas frente a la rotación de empleados (<code>Attrition</code>).
       </p>
+      <div class="research-question" aria-label="Pregunta principal de investigación">
+        <span class="research-question-label">Pregunta principal</span>
+        <p>¿Qué variables laborales, salariales, demográficas y de satisfacción se relacionan de forma más marcada con la decisión de un trabajador de abandonar la empresa (<code>Attrition</code>), a partir del dataset de rotación de empleados?</p>
+      </div>
       <div class="meta-bar">
         <span><strong>Muestra:</strong> n = 1,470 registros (237 salidas · 16.12%)</span>
         <span><strong>Fuente:</strong> <a href="https://www.kaggle.com/datasets/pavansubhasht/ibm-hr-analytics-attrition-dataset" target="_blank" rel="noopener noreferrer">IBM HR Analytics (Kaggle)</a></span>
