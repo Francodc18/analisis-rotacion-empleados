@@ -706,13 +706,12 @@ def main() -> None:
     <div class="masthead-inner">
       <h1>Factores asociados a la rotación de empleados</h1>
       <p class="lead">
-        Estudio estadístico reproducible en Python sobre el dataset simulado <em>IBM HR Analytics Employee Attrition</em>
-        para explorar qué variables laborales, salariales, de trayectoria y de clima muestran asociaciones
-        o diferencias estadísticas frente a la rotación de empleados (<code>Attrition</code>).
+        Proyecto de análisis de datos reproducible en Python basado en el dataset simulado <em>IBM HR Analytics Employee Attrition</em>
+        (datos sintéticos que no representan una empresa real), orientado a explorar qué características se relacionan con la rotación laboral (<code>Attrition</code>).
       </p>
       <div class="research-question" aria-label="Pregunta principal de investigación">
         <span class="research-question-label">Pregunta principal</span>
-        <p>¿Qué variables laborales, salariales, demográficas y de satisfacción se relacionan de forma más marcada con la decisión de un trabajador de abandonar la empresa (<code>Attrition</code>), a partir del dataset de rotación de empleados?</p>
+        <p>¿Qué variables laborales, salariales, demográficas y de satisfacción se relacionan de forma más marcada con la decisión de un trabajador de abandonar la empresa, según los datos de IBM HR Analytics?</p>
       </div>
       <div class="meta-bar">
         <span><strong>Muestra:</strong> n = {fmt_int(n_total)} registros ({fmt_int(n_yes)} salidas · {tasa_global:.2f}%)</span>
